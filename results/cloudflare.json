@@ -1,19 +1,85 @@
 {
-  "date": "2026-12-29", "orders": 12000,
-  "responses": { "lines": { "ok": 11902, "failed": 98, "other": 0 }, "event": { "ok": 11902, "failed": 98, "other": 0 } },
-  "stored_events": { "lines": 84000, "event": 12000 },
-  "queries": {
-    "failed": { "lines": 98, "event": 98 },
-    "failed grouped by app_os": { "lines": [], "event": { "android": 83, "ios": 14, "web": 1 } },
-    "failed grouped by coupon": { "lines": [], "event": { "used": 76, "none": 22 } },
-    "failed grouped by payment_method": { "lines": [], "event": { "card": 71, "qr": 27 } },
-    "android + 8.2 + coupon used + new checkout": { "lines": 0, "event": 90 },
-    "the same, grouped by status": { "lines": [], "event": { "500": 73, "200": 17 } },
-    "invocations view: four conditions and status 500": { "lines": 0, "event": 73 }
+  "date": "2026-12-29",
+  "orders": 12000,
+  "responses": {
+    "lines": {
+      "ok": 11902,
+      "failed": 98,
+      "other": 0
+    },
+    "event": {
+      "ok": 11902,
+      "failed": 98,
+      "other": 0
+    }
   },
-  "stored_size_sample": { "note": "JSON returned by the API, 500 events each; not the billed size", "lines_bytes_per_event": 880, "event_bytes_per_event": 1061, "lines_events_per_order": 7, "event_events_per_order": 1 },
+  "stored_events": {
+    "lines": 84000,
+    "event": 12000
+  },
+  "queries": {
+    "failed": {
+      "lines": 98,
+      "event": 98
+    },
+    "failed grouped by app_os": {
+      "lines": [],
+      "event": {
+        "android": 83,
+        "ios": 14,
+        "web": 1
+      }
+    },
+    "failed grouped by coupon": {
+      "lines": [],
+      "event": {
+        "used": 76,
+        "none": 22
+      }
+    },
+    "failed grouped by payment_method": {
+      "lines": [],
+      "event": {
+        "card": 71,
+        "qr": 27
+      }
+    },
+    "android + 8.2 + coupon used + new checkout": {
+      "lines": 0,
+      "event": 90
+    },
+    "the same, grouped by status": {
+      "lines": [],
+      "event": {
+        "500": 73,
+        "200": 17
+      }
+    },
+    "invocations view: four conditions and status 500": {
+      "lines": 0,
+      "event": 73
+    }
+  },
+  "stored_size_sample": {
+    "note": "JSON returned by the API, 500 events each; not the billed size",
+    "lines_bytes_per_event": 880,
+    "event_bytes_per_event": 1061,
+    "lines_events_per_order": 7,
+    "event_events_per_order": 1
+  },
   "sudden_stop": {
-    "throw, 5 requests": { "lines": "5 step lines + 'order crashed'", "event": "the event, status 500" },
-    "CPU limit, 5 requests": { "lines": "5 step lines up to 'checkout selected' + platform message", "event": "platform message only" }
+    "throw, 5 requests": {
+      "lines": "5 step lines + 'order crashed'",
+      "event": "the event, status 500"
+    },
+    "CPU limit, 5 requests": {
+      "lines": "5 step lines up to 'checkout selected' + platform message",
+      "event": "platform message only"
+    }
+  },
+  "sql_api_group_by_request_on_lines": {
+    "android + failed": 83,
+    "android 8.2 + coupon used + new checkout": 90,
+    "the same + failed": 73
   }
 }

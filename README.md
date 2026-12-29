@@ -49,4 +49,23 @@ Both Workers returned 98 failures out of 12,000 (0.82%), the same number as the 
 
 No single field is above 3.2% failures; the four together are at 81%.
 
-What this supports: a filter works on one stored event at a time, so conditions written on different lines cannot be combined in this query tool. What it does not say: other log stores can join lines by `request_id`; this was not measured here. The size is the JSON returned by the API, not the billed size. `extra.mjs` and `results/combinations-local.txt` were added after measuring.
+What this supports: a filter works on one stored event at a time, so conditions written on different lines cannot be combined with filters.
+
+### The lines can still be connected with SQL (measured later the same day)
+
+The SQL API has no joins, but lines can be grouped by request: keep the lines that match any of the conditions, group them by `requestId`, and keep the groups that have one line per condition.
+
+```sql
+SELECT requestId, COUNT(*) AS n FROM logs.workersLogs
+WHERE ... AND ((attributes['app_os'] = 'android' AND attributes['app_version'] = '8.2')
+  OR attributes['coupon'] = 'used' OR attributes['checkout'] = 'new' OR attributes['status'] = 500)
+GROUP BY requestId HAVING COUNT(*) = 4 LIMIT 1000
+```
+
+| Conditions | Requests found from the step lines |
+| --- | --- |
+| android + failed | 83 |
+| android 8.2 + coupon + new checkout | 90 |
+| the same + failed | 73 |
+
+These are the same numbers as with one event per request. It works because each condition appears on exactly one line per request, and the query has to change whenever a condition is added. `countIf` on a log field was rejected (HTTP 422). The size is the JSON returned by the API, not the billed size. `extra.mjs` and `results/combinations-local.txt` were added after measuring.
