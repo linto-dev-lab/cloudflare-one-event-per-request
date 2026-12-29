@@ -1,0 +1,23 @@
+rows 84000 12000 json bytes 9460962 3616945
+all 12000 failed 98 0.82%
+app_os android failure rate 2.00% | share of failures 84.69% | share of all 34.58%
+app_os ios failure rate 0.23% | share of failures 14.29% | share of all 50.90%
+app_os web failure rate 0.06% | share of failures 1.02% | share of all 14.53%
+app_version 8.2 failure rate 1.40% | share of failures 87.76% | share of all 51.31%
+app_version 8.1 failure rate 0.27% | share of failures 11.22% | share of all 34.17%
+app_version web failure rate 0.06% | share of failures 1.02% | share of all 14.53%
+coupon none failure rate 0.23% | share of failures 22.45% | share of all 79.81%
+coupon used failure rate 3.14% | share of failures 77.55% | share of all 20.19%
+checkout old failure rate 0.23% | share of failures 22.45% | share of all 79.41%
+checkout new failure rate 3.08% | share of failures 77.55% | share of all 20.59%
+customer_type returning failure rate 0.72% | share of failures 62.24% | share of all 70.41%
+customer_type new failure rate 1.04% | share of failures 37.76% | share of all 29.59%
+warehouse west failure rate 0.99% | share of failures 48.98% | share of all 40.39%
+warehouse east failure rate 0.70% | share of failures 51.02% | share of all 59.61%
+payment_method card failure rate 0.85% | share of failures 72.45% | share of all 69.85%
+payment_method qr failure rate 0.75% | share of failures 27.55% | share of all 30.15%
+android 8.2 used new: 73/90 81.11%
+ios 8.1 used new: 1/96 1.04%
+android 8.1 none old: 5/1040 0.48%
+web web used old: 1/302 0.33%
+android 8.2 none old: 5/1582 0.32%

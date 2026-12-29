@@ -1,0 +1,9 @@
+{
+  "name": "order-log-lines-lab",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "limits": { "cpu_ms": 200 },
+  "vars": { "LOG_STYLE": "lines" },
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 } }
+}

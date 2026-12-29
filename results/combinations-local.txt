@@ -1,0 +1,6 @@
+android+8.2 78/2489 3.13%
+coupon+new 74/476 15.55%
+android+8.2+coupon (checkout not recorded) 73/476 15.34%
+all four 73/90 81.11%
+in the group: failed with 1 yen difference 73 | failed without 0 | succeeded without difference 17 | succeeded with 0
+failures outside the group 25
